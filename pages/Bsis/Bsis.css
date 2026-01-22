@@ -1,0 +1,823 @@
+/* Bsis.css - Styles for VMGO Component */
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header Section */
+.bsis-top {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #2c5aa0 0%, #1e3a8a 100%);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid #4CAF50;
+}
+
+.bsis-side-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid white;
+  margin-right: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.bsis-header-text h1 {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bsis-header-text h3 {
+  color: #4CAF50;
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Horizontal Menu/Tabs - REMOVED BACKGROUND AND SHADOW */
+.horizontal-menu {
+  display: flex;
+  justify-content: center;
+  background: transparent; /* Changed from white to transparent */
+  padding: 1rem 0;
+  /* Removed box-shadow and border-bottom */
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  position: relative; /* Add this for absolute positioning of arrow */
+  min-height: 60px; /* Ensure enough height for the arrow */
+}
+
+.tab {
+  padding: 0.8rem 1.5rem;
+  margin: 0 0.5rem;
+  cursor: pointer;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  color: #2c5aa0;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+.tab:hover {
+  background: #e8f4fd;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 90, 160, 0.2);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #2c5aa0 0%, #4CAF50 100%);
+  color: white;
+  border-color: #2c5aa0;
+  box-shadow: 0 4px 15px rgba(44, 90, 160, 0.3);
+}
+
+/* Back Arrow Styles - Circular Left Arrow */
+.back-arrow {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #2c5aa0 0%, #4CAF50 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid white;
+  z-index: 100;
+  transition: all 0.3s ease;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+}
+
+.back-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.back-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Gallery Section - Updated for Single Row */
+.gallery-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.main-title {
+  text-align: center;
+  color: #2c5aa0;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  position: relative;
+}
+
+.main-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #2c5aa0, #4CAF50);
+  border-radius: 2px;
+}
+
+/* Updated for 4 images in single row */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border-top: 4px solid #4CAF50;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  padding: 1.5rem;
+  color: #2c5aa0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  background: white;
+  margin: 0;
+}
+
+/* Responsive for Gallery - 4 images in single row */
+@media (max-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .card img {
+    height: 200px;
+  }
+}
+
+/* Details Section */
+.details {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+.back-btn {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.back-btn:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 6px 15px rgba(108, 117, 125, 0.4);
+}
+
+.details h2 {
+  color: #2c5aa0;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.details-img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.details-img:hover {
+  transform: scale(1.02);
+}
+
+.details p {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Image Viewer */
+.image-viewer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.image-viewer img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+/* Main Content Wrapper */
+.bsis-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 2rem auto;
+}
+
+.bsis-images {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bsis-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.bsis-photo:hover {
+  transform: scale(1.03);
+}
+
+.bsis-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Vision and Mission Side by Side */
+.vision-mission-row {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.vision-container, .mission-container {
+  flex: 1;
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #2c5aa0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.vision-container::before, .mission-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #2c5aa0, #4CAF50);
+}
+
+.vision-container:hover, .mission-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.vision-title, .mission-title {
+  color: #2c5aa0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0.5rem;
+}
+
+.vision-container p, .mission-container p {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+  margin-top: 1rem;
+}
+
+/* Goals and Objectives Side by Side */
+.goals-objectives-row {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.goals-container, .objectives-container {
+  flex: 1;
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #2c5aa0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.goals-container::before, .objectives-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #2c5aa0, #4CAF50);
+}
+
+.goals-container:hover, .objectives-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.goals-title, .objectives-title {
+  color: #2c5aa0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0.5rem;
+}
+
+.goals-container ul, .objectives-container ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1rem;
+}
+
+.goals-container li, .objectives-container li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #f1f3f4;
+  color: #555;
+  font-size: 1.1rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.goals-container li:before, .objectives-container li:before {
+  content: '▸';
+  color: #4CAF50;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.goals-container li:last-child, .objectives-container li:last-child {
+  border-bottom: none;
+}
+
+/* Make them different colors if you want */
+.goals-container {
+  border-left-color: #FF9800; /* Orange */
+}
+
+.objectives-container {
+  border-left-color: #9C27B0; /* Purple */
+}
+
+/* Responsive for Goals and Objectives */
+@media (max-width: 992px) {
+  .goals-objectives-row {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .goals-container, .objectives-container {
+    width: 100%;
+  }
+}
+
+/* Make them different colors if you want */
+.vision-container {
+  border-left-color: #2c5aa0; /* Blue */
+}
+
+.mission-container {
+  border-left-color: #4CAF50; /* Green */
+}
+
+/* Responsive for Vision and Mission */
+@media (max-width: 992px) {
+  .vision-mission-row {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .vision-container, .mission-container {
+    width: 100%;
+  }
+}
+
+.bsis-block {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #2c5aa0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.bsis-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #2c5aa0, #4CAF50);
+}
+
+.bsis-block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.bsis-block-title {
+  color: #2c5aa0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0.5rem;
+}
+
+.bsis-block p {
+  color: #555;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.bsis-block ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.bsis-block li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #f1f3f4;
+  color: #555;
+  font-size: 1.1rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.bsis-block li:before {
+  content: '▸';
+  color: #4CAF50;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.bsis-block li:last-child {
+  border-bottom: none;
+}
+
+/* Buttom Component Spacing */
+.py-1 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Campus Section Container */
+.campus-section {
+  position: relative;
+}
+
+/* Left-facing Circular Arrow aligned with campus section */
+.campus-arrow {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #2c5aa0 0%, #4CAF50 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid white;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.campus-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.campus-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.arrow-left {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-right: -2px;
+}
+
+/* If you want the arrow specifically for campus content */
+.campus-content {
+  position: relative;
+  padding-left: 80px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+  .bsis-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .bsis-images {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+  
+  .bsis-photo {
+    min-width: 300px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .bsis-top {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+  
+  .bsis-side-logo {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .bsis-header-text h1 {
+    font-size: 1.5rem;
+  }
+  
+  .bsis-header-text h3 {
+    font-size: 1.1rem;
+  }
+  
+  .horizontal-menu {
+    padding: 0.5rem;
+  }
+  
+  .tab {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    margin: 0.2rem;
+  }
+  
+  .gallery-container {
+    padding: 1rem;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .bsis-wrapper {
+    padding: 1rem;
+  }
+  
+  .bsis-block, .vision-container, .mission-container {
+    padding: 1.5rem;
+  }
+  
+  .details {
+    padding: 1.5rem;
+  }
+
+  /* Responsive adjustments for arrows */
+  .back-arrow {
+    width: 45px;
+    height: 45px;
+    left: 20px;
+    font-size: 1.3rem;
+  }
+
+  .campus-arrow {
+    width: 45px;
+    height: 45px;
+    left: 20px;
+  }
+  
+  .arrow-left {
+    font-size: 1.3rem;
+  }
+  
+  .campus-content {
+    padding-left: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bsis-header-text h1 {
+    font-size: 1.3rem;
+  }
+  
+  .main-title {
+    font-size: 1.6rem;
+  }
+  
+  .bsis-block-title, .vision-title, .mission-title {
+    font-size: 1.3rem;
+  }
+  
+  .bsis-block p, .bsis-block li, 
+  .vision-container p, .mission-container p {
+    font-size: 1rem;
+  }
+  
+  .bsis-images {
+    flex-direction: column;
+  }
+  
+  .bsis-photo {
+    min-width: 100%;
+  }
+
+  /* Responsive adjustments for arrows */
+  .back-arrow {
+    width: 40px;
+    height: 40px;
+    left: 15px;
+    font-size: 1.2rem;
+  }
+
+  .campus-arrow {
+    width: 40px;
+    height: 40px;
+    left: 15px;
+  }
+  
+  .arrow-left {
+    font-size: 1.2rem;
+  }
+  
+  .campus-content {
+    padding-left: 60px;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #2c5aa0, #4CAF50);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #1e3a8a, #388e3c);
+}

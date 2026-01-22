@@ -1,0 +1,357 @@
+.gallery-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.main-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 15px;
+  font-size: 1.1rem;
+}
+
+.details {
+  text-align: center;
+}
+
+.details-img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.back-btn {
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.back-btn:hover {
+  background: #3b8f3e;
+}
+
+/* Horizontal Menu with Back Arrow */
+.horizontal-menu {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  position: relative;
+  min-height: 60px;
+}
+
+/* Back Arrow Styles - Circular Left Arrow */
+.back-arrow {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #2c5aa0 0%, #4CAF50 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid white;
+  z-index: 100;
+  transition: all 0.3s ease;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+}
+
+.back-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.back-arrow:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Campus Section Container */
+.campus-section {
+  position: relative;
+}
+
+/* Fix the header background */
+.bsis-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #2c5aa0 0%, #1e3a8a 100%);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid #4CAF50;
+}
+
+.bsis-side-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  object-fit: contain;
+}
+
+.bsis-header-text {
+  text-align: left;
+}
+
+.bsis-header-text h1 {
+  color: white;
+  font-size: 2rem;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bsis-header-text h3 {
+  color: #4CAF50;
+  font-size: 1.2rem;
+  margin: 0.2rem 0;
+  text-align: center;
+}
+
+.bsis-header-text h2 {
+  font-size: 1.4rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* ====== MAIN WRAPPER ====== */
+.bsis-wrapper {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+  background: #f9f8fa3d;
+  align-items: flex-start;
+}
+
+/* ====== LEFT SIDE IMAGES ====== */
+.bsis-images {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bsis-photo {
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ====== RIGHT SIDE CONTENT ====== */
+.bsis-content {
+  flex: 2;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ====== CONTENT BLOCKS ====== */
+.bsis-block {
+  margin-bottom: 2rem;
+}
+
+.bsis-block-title {
+  background: #f4d35e;
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 5px;
+  margin-bottom: 0.8rem;
+  font-weight: bold;
+}
+
+.bsis-block p,
+.bsis-block ul {
+  line-height: 1.7;
+  text-align: justify;
+  margin: 0;
+}
+
+.bsis-block ul {
+  padding-left: 1.4rem;
+}
+
+.bsis-block li {
+  margin-bottom: 0.5rem;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 576px) {
+  .bsis-wrapper {
+    flex-direction: column;
+  }
+
+  .bsis-images {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .bsis-photo {
+    width: 48%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .bsis-images {
+    flex-direction: column;
+  }
+
+  .bsis-photo {
+    width: 100%;
+    height: 220px;
+  }
+
+  .bsis-top-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .bsis-top-header h3 {
+    font-size: 1rem;
+  }
+  
+  .card h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Responsive adjustments for arrow */
+@media (max-width: 576px) {
+  .back-arrow {
+    width: 45px;
+    height: 45px;
+    left: 20px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .back-arrow {
+    width: 40px;
+    height: 40px;
+    left: 15px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Vision and Mission in Single Row */
+.vision-mission-row-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 20px;
+}
+
+.vision-mission-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.vision-mission-row .bsis-block {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+/* Responsive for vision-mission row */
+@media (max-width: 768px) {
+  .vision-mission-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .vision-mission-row-container {
+    padding: 0 15px;
+  }
+}
+/* Goals and Objectives in Single Row */
+.goals-objectives-row-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 20px;
+}
+
+.goals-objectives-row {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.goals-objectives-row .bsis-block {
+  flex: 1;
+  margin-bottom: 0;
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Responsive for goals-objectives row */
+@media (max-width: 768px) {
+  .goals-objectives-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .goals-objectives-row-container {
+    padding: 0 15px;
+  }
+  
+  .goals-objectives-row .bsis-block {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,63 @@
+/* 🔁 Slideshow image stays in the background (fullscreen) */
+.slideshow-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70vh;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* 🖼 Slideshow image style — non-draggable, fixed */
+.slideshow-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity 1s ease-in-out;
+}
+
+/* 💬 Header content that scrolls with the page */
+.home-header {
+  position: relative;
+  width: 100%;
+  height: 45vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: white;
+  z-index: 1;
+}
+
+/* Optional dark overlay (if text is hard to read) */
+.slideshow-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4); /* Change opacity as needed */
+  z-index: 1;
+}
+
+
+.blog-section {
+    background-image: linear-gradient(rgba(5, 10, 35, 0.75), rgba(5, 10, 35, 0.75)), url('../../utils/images/blog-section-img.jpg');
+    background-size: cover;
+    background-position: center;
+}
+.box {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.video-player {
+  width: 140%;
+  border: 2px solid #333;
+  border-radius: 10px;
+}

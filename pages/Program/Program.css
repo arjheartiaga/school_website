@@ -1,0 +1,182 @@
+.program-section {
+  padding: 40px 20px;
+  text-align: center;
+  background: #0b1c3d;
+}
+
+.program-title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.program-subtitle {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  color: #ddd;
+}
+
+/* Programs Grid Layout */
+.programs-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.program-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Program Cards - IMPROVED */
+.program-card {
+  flex: 1;
+  max-width: 45%;
+  padding: 10px;
+  position: relative;
+}
+
+.program-card a {
+  display: block;
+  background: linear-gradient(135deg, #982727, #e53636);
+  border-radius: 12px;
+  text-decoration: none;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  
+}
+
+.program-card a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Improved Image Container */
+.image-container {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;        /* IMPORTANT */
+  position: relative;
+  border-radius: 12px 12px 0 0;
+  background: #fff;        /* para limpyo tan-awon */
+}
+
+
+.program-card img {
+  width: 100%;
+  height: 100%;
+   object-fit: contain;   /* IMPORTANT */
+  transition: transform 0.5s ease;
+}
+
+
+/* Image overlay for better text readability */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+  
+}
+
+.program-card h3 {
+  font-size: 1rem;
+  text-align: center;
+  min-height: 60px;
+  line-height: 1.3;
+  padding: 15px 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* Add program icon/decoration */
+.program-card::before {
+  content: "🎓";
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: #fff;
+  color: #a02424;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.program-card:hover::before {
+  opacity: 1;
+}
+
+/* 📱 Mobile: stack programs vertically */
+@media (max-width: 768px) {
+  .programs-grid-container {
+    gap: 20px;
+  }
+  
+  .program-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .program-card {
+    max-width: 100%;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0;
+  }
+  
+  .image-container {
+    height: 220px;
+  }
+  
+  .program-card h3 {
+    font-size: 0.95rem;
+    padding: 12px 8px;
+    min-height: 50px;
+  }
+  
+  .program-card::before {
+    display: none; /* Hide icon on mobile */
+  }
+}
+
+/* 📱 Small Mobile */
+@media (max-width: 576px) {
+  .program-section {
+    padding: 30px 15px;
+  }
+  
+  .program-title {
+    font-size: 1.5rem;
+  }
+  
+  .program-subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+  
+  .image-container {
+    height: 200px;
+  }
+  
+  .program-card h3 {
+    font-size: 0.9rem;
+  }
+}

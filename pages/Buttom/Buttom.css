@@ -1,0 +1,90 @@
+.dtc-footer {
+  background: #3d4f77;
+  color: #ffffff;
+  padding: 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.dtc-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dtc-column h3 {
+  font-size: 1.1rem; /* Reduced from 1.3rem to 1.1rem */
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.dtc-column ul li a,
+.dtc-contact li a {
+  color: #ffffff;
+}
+
+.dtc-social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  color: #3d4f77;
+  border-radius: 4px;
+  margin-right: 10px;
+  font-size: 1.2rem;
+  transition: background 0.3s ease;
+}
+
+.dtc-social-icons a:hover {
+  background: #d9d9d9;
+}
+
+.dtc-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dtc-column ul li {
+  margin-bottom: 8px;
+  font-size: 0.85rem; /* Reduced from 1rem to 0.85rem */
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.dtc-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dtc-contact li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.dtc-contact li p {
+  margin: 0;
+  font-size: 0.8rem; /* Reduced from 0.95rem to 0.8rem */
+  line-height: 1.4; /* Reduced from 1.5 to 1.4 */
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .dtc-footer {
+    text-align: center;
+  }
+
+  .dtc-contact li {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .dtc-social-icons a {
+    margin: 0 5px;
+  }
+}

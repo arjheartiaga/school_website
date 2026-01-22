@@ -1,0 +1,127 @@
+/* ===== Container ===== */
+.explore-container {
+  min-height: 100vh;
+}
+
+/* ===== Page Title ===== */
+.explore-heading {
+  color: #478a4b;
+  font-weight: 700;
+  font-size: 2.5rem;
+  font-family: 'Times New Roman', Times, serif;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 576px) {
+  .explore-heading {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===== Link Reset ===== */
+.explore-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* ===== Explore Card ===== */
+.explore-card-box {
+  width: 100%;
+  height: 320px;                 /* TAAS GAMAY FROM 280px */
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.explore-card-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Image Area ===== */
+.explore-card-image {
+  width: 100%;
+  height: 270px;                 /* TAAS GAMAY + whole image visible */
+  object-fit: contain;           /* whole image visible */
+  object-position: center;
+  background: #fff;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ===== Text Area ===== */
+.explore-card-content {
+  flex: 1;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.explore-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  margin: 0;
+  padding: 1rem;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .explore-card-box {
+    height: 340px;
+  }
+
+  .explore-card-image {
+    height: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-card-box {
+    height: 300px;
+    margin-bottom: 1.5rem;
+  }
+
+  .explore-card-image {
+    height: 220px;
+  }
+
+  .explore-card-title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .explore-card-box {
+    height: 280px;
+  }
+
+  .explore-card-image {
+    height: 200px;
+  }
+
+  .explore-card-title {
+    font-size: 0.9rem;
+  }
+}
+
+/* ===== Spacing Fix ===== */
+.row.g-4 {
+  margin-bottom: 2rem;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}

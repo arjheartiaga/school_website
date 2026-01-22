@@ -1,0 +1,1534 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.student-affairs-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f7fa;
+}
+
+/* Header Styles */
+.app-header {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.college-badge {
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid white;
+}
+
+.college-badge i {
+  font-size: 32px;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header-subtitle h2 {
+  font-size: 1.8rem;
+  margin: 10px 0 5px 0;
+  font-weight: 600;
+  color: #e8eaf6;
+}
+
+.header-subtitle p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Professional Header Tabs Navigation */
+.main-nav {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sas-navigation-tabs {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+.nav-tab {
+  padding: 20px 35px;
+  background: transparent;
+  border: none;
+  color: #ecf0f1;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  position: relative;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 0.5px;
+  min-width: 200px;
+  text-align: center;
+}
+
+.nav-tab:last-child {
+  border-right: none;
+}
+
+.nav-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.nav-tab.active {
+  background: #3498db;
+  color: white;
+  position: relative;
+}
+
+.nav-tab.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2ecc71, #3498db);
+}
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #3498db;
+}
+
+/* Add hover effect for active tab */
+.nav-tab.active:hover {
+  background: #2980b9;
+}
+
+/* Add subtle animation on click */
+.nav-tab:active {
+  transform: translateY(1px);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .nav-tab {
+    min-width: 170px;
+    padding: 18px 25px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sas-navigation-tabs {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .nav-tab {
+    width: 100%;
+    margin: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 20px;
+    min-width: 100%;
+    text-align: left;
+  }
+  
+  .nav-tab.active::after {
+    display: none;
+  }
+  
+  .nav-tab.active::before {
+    height: 3px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0 10px;
+  }
+  
+  .nav-tab {
+    padding: 14px 15px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Optional: Add icons to tabs */
+.nav-tab[data-id="organizational-chart"]::before {
+  content: "📊";
+  margin-right: 8px;
+}
+
+.nav-tab[data-id="sas-office"]::before {
+  content: "🏢";
+  margin-right: 8px;
+}
+
+.nav-tab[data-id="vision-mission"]::before {
+  content: "🎯";
+  margin-right: 8px;
+}
+
+.nav-tab[data-id="gad-office"]::before {
+  content: "⚖️";
+  margin-right: 8px;
+}
+
+/* Or update your JSX to include data-id attribute */
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.content-section {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  margin-bottom: 30px;
+}
+
+/* =========================================== */
+/* 1. ORGANIZATIONAL CHART SECTION (Image 1) */
+/* =========================================== */
+
+.org-chart {
+  padding: 40px 20px;
+  background-color: #f4f7fb;
+  min-height: 100vh;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.org-header {
+  padding: 30px 20px;
+  background: linear-gradient(
+    180deg,
+    #2c3e8f 0%,
+    #1f2f6b 50%,
+    #172554 100%
+  );
+  text-align: center;
+}
+
+
+/* Titles */
+.org-header .org-title {
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.org-header .org-subtitle {
+  color: #dbe4ff;
+  font-size: 18px;
+}
+
+
+/* Levels */
+.org-level {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+/* Cards */
+.org-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 16px;
+  width: 260px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.org-card.small {
+  width: 200px;
+}
+
+.org-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Images */
+.org-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  border: 3px solid #0b3c5d;
+}
+
+/* Text */
+.org-card h4 {
+  font-size: 18px;
+  color: #0b3c5d;
+  margin: 6px 0;
+}
+
+.org-card h5 {
+  font-size: 14px;
+  color: #0b3c5d;
+  margin: 6px 0;
+}
+
+.org-card p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+/* Bottom row */
+.org-row {
+  display: flex;
+  justify-content: space-between; /* evenly spaced across the row */
+  flex-wrap: nowrap;              /* one row only */
+  margin-bottom: 40px;
+  gap: 10px;                      /* small gap between cards */
+}
+
+/* Small cards responsive */
+.org-card.small {
+  flex: 1 1 calc(16.66% - 10px); /* 6 cards = ~16.66% each minus gap */
+  max-width: 180px;               /* optional, to prevent huge cards on large screens */
+  min-width: 120px;               /* optional, to prevent shrinking too much on small screens */
+}
+
+/* Optional: center cards vertically */
+.org-row {
+  align-items: flex-start;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .org-card.small {
+    flex: 1 1 calc(16.66% - 10px);
+    min-width: 100px;  /* scale down for smaller devices */
+  }
+}
+
+@media (max-width: 480px) {
+  .org-card.small {
+    flex: 1 1 calc(16.66% - 8px);
+    min-width: 80px;   /* very small devices */
+  }
+}
+
+/* =========================================== */
+/* 2. SAS OFFICE SECTION (Image 2) WITH PICTURES */
+/* =========================================== */
+.sas-office-section {
+  padding: 0;
+  overflow: hidden;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.sas-header-image2 {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sas-header-image2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ff9800, #ffeb3b, #4caf50, #2196f3);
+}
+
+.sas-header-image2 h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dashed-line {
+  height: 2px;
+  width: 80%;
+  margin: 0 auto;
+  background: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.8) 10px,
+    rgba(255, 255, 255, 0.8) 20px
+  );
+  position: relative;
+  z-index: 1;
+}
+
+.sas-activities-container {
+  padding: 40px;
+}
+
+.sas-activities-container h2 {
+  text-align: center;
+  color: #1a237e;
+  margin-bottom: 40px;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.sas-activities-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #1a237e, #3949ab, #5c6bc0);
+  border-radius: 2px;
+}
+
+/* SAS Office Section - Main Container */
+.sas-office-section {
+  padding: 30px;
+  background-color: #f8f9fa;
+}
+
+.sas-header-image2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.sas-header-image2 h1 {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.dashed-line {
+  height: 3px;
+  background: repeating-linear-gradient(
+    to right,
+    #3498db,
+    #3498db 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  width: 200px;
+  margin: 0 auto;
+}
+
+/* SAS Activities Container */
+.sas-activities-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sas-activities-container h2 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.sas-activities-container h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background-color: #3498db;
+}
+
+/* Activities Columns Layout */
+.activities-column {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+}
+
+.activity-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Individual Activity Item */
+.activity-item-image2 {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.activity-item-image2:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Title Styling */
+.activity-item-image2 h3 {
+  margin: 0 0 18px 0;
+  color: #2c3e50;
+  font-size: 1.4rem;
+  font-weight: 600;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #3498db;
+  order: 1; /* Ensures title is first */
+}
+
+/* Image Wrapper Styling */
+.activity-image-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  order: 2; /* Ensures image is second */
+}
+
+/* Image Styling */
+.activity-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.activity-picture:hover {
+  transform: scale(1.05);
+}
+
+/* List Styling */
+.activity-item-image2 ul {
+  margin: 0;
+  padding-left: 20px;
+  order: 3; /* Ensures list is third */
+}
+
+.activity-item-image2 ul li {
+  margin-bottom: 10px;
+  color: #fff6f6;
+  font-size: 1rem;
+  line-height: 1.6;
+  position: relative;
+  padding-left: 10px;
+}
+
+.activity-item-image2 ul li::before {
+  content: "•";
+  color: #3498db;
+  font-size: 1.2rem;
+  position: absolute;
+  left: -15px;
+}
+
+/* Fallback for missing imported images */
+.activity-image-wrapper::after {
+  content: "No Image Available";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #7f8c8d;
+  font-size: 14px;
+  display: none;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.activity-image-wrapper img[src=""],
+.activity-image-wrapper img:not([src]),
+.activity-image-wrapper img[src*="undefined"],
+.activity-image-wrapper img[src*="null"] {
+  background: linear-gradient(135deg, #ecf0f1 25%, #bdc3c7 25%, #bdc3c7 50%, #ecf0f1 50%, #ecf0f1 75%, #bdc3c7 75%);
+  background-size: 40px 40px;
+  animation: placeholder-shimmer 2s infinite linear;
+}
+
+.activity-image-wrapper img[src=""] + .activity-image-wrapper::after,
+.activity-image-wrapper img:not([src]) + .activity-image-wrapper::after,
+.activity-image-wrapper img[src*="undefined"] + .activity-image-wrapper::after,
+.activity-image-wrapper img[src*="null"] + .activity-image-wrapper::after {
+  display: block;
+}
+
+@keyframes placeholder-shimmer {
+  0% { background-position: -40px 0; }
+  100% { background-position: 40px 0; }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .activities-column {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .activity-column {
+    width: 100%;
+  }
+  
+  .sas-header-image2 h1 {
+    font-size: 2rem;
+  }
+  
+  .sas-activities-container h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sas-office-section {
+    padding: 20px;
+  }
+  
+  .activity-item-image2 {
+    padding: 20px;
+  }
+  
+  .activity-image-wrapper {
+    height: 180px;
+  }
+  
+  .activity-item-image2 h3 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .activity-image-wrapper {
+    height: 160px;
+  }
+  
+  .activity-item-image2 {
+    padding: 18px;
+  }
+  
+  .activity-item-image2 h3 {
+    font-size: 1.2rem;
+  }
+  
+  .activity-item-image2 ul li {
+    font-size: 0.95rem;
+  }
+  
+  .sas-header-image2 h1 {
+    font-size: 1.8rem;
+  }
+  
+  .sas-activities-container h2 {
+    font-size: 1.6rem;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 400px) {
+  .activity-image-wrapper {
+    height: 140px;
+  }
+  
+  .activity-item-image2 ul li {
+    font-size: 0.9rem;
+  }
+}
+
+/* Activities Grid Layout */
+.activities-column {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.activity-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Activity Card Styling */
+.activity-item-image2 {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.activity-item-image2:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(26, 35, 126, 0.15);
+  border-color: #1a237e;
+}
+
+/* Image Container */
+.activity-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.activity-image-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(26, 35, 126, 0.1), transparent);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.activity-item-image2:hover .activity-image-container::before {
+  opacity: 1;
+}
+
+.activity-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.activity-item-image2:hover .activity-image {
+  transform: scale(1.1);
+}
+
+/* Activity Title */
+.activity-item-image2 h3 {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 18px 15px;
+  margin: 0;
+  font-size: 1.3rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+
+.activity-item-image2 h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff9800, #ffeb3b, #4caf50);
+}
+
+/* Activity List */
+.activity-item-image2 ul {
+  list-style-type: none;
+  padding: 25px;
+  margin: 0;
+  background-color: #f8f9fa;
+}
+
+.activity-item-image2 li {
+  padding: 12px 0;
+  color: #333;
+  font-size: 1.1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.activity-item-image2 li:hover {
+  color: #1a237e;
+  padding-left: 10px;
+  background-color: rgba(26, 35, 126, 0.03);
+}
+
+.activity-item-image2 li:last-child {
+  border-bottom: none;
+}
+
+.activity-item-image2 li::before {
+  content: "▸";
+  color: #1a237e;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-right: 12px;
+  transition: transform 0.3s ease;
+}
+
+.activity-item-image2 li:hover::before {
+  transform: translateX(5px);
+  color: #3949ab;
+}
+
+/* Special styling for BUDDANCE SERVICES items */
+.activity-item-image2:nth-child(3) li::before {
+  color: #d32f2f;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .activities-column {
+    gap: 25px;
+  }
+  
+  .activity-image-container {
+    height: 200px;
+  }
+}
+
+@media (max-width: 992px) {
+  .activities-column {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .activity-column {
+    gap: 20px;
+  }
+  
+  .activity-image-container {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sas-activities-container {
+    padding: 30px 20px;
+  }
+  
+  .sas-header-image2 {
+    padding: 30px 20px;
+  }
+  
+  .sas-header-image2 h1 {
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+  }
+  
+  .sas-activities-container h2 {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+  
+  .activity-image-container {
+    height: 200px;
+  }
+  
+  .activity-item-image2 h3 {
+    font-size: 1.2rem;
+    padding: 15px;
+  }
+  
+  .activity-item-image2 ul {
+    padding: 20px;
+  }
+  
+  .activity-item-image2 li {
+    font-size: 1.05rem;
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .sas-header-image2 h1 {
+    font-size: 1.4rem;
+  }
+  
+  .sas-activities-container h2 {
+    font-size: 1.4rem;
+  }
+  
+  .activity-image-container {
+    height: 180px;
+  }
+  
+  .activity-item-image2 h3 {
+    font-size: 1.1rem;
+    padding: 12px;
+  }
+  
+  .activity-item-image2 ul {
+    padding: 18px;
+  }
+  
+  .activity-item-image2 li {
+    font-size: 1rem;
+    padding: 8px 0;
+  }
+  
+  .activity-item-image2 li::before {
+    font-size: 1.1rem;
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sas-office-section {
+    margin: 0 -10px;
+    border-radius: 0;
+  }
+  
+  .activity-image-container {
+    height: 160px;
+  }
+  
+  .activity-item-image2 {
+    border-radius: 8px;
+  }
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.activity-item-image2 {
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.activity-item-image2:nth-child(1) { animation-delay: 0.1s; }
+.activity-item-image2:nth-child(2) { animation-delay: 0.2s; }
+.activity-item-image2:nth-child(3) { animation-delay: 0.3s; }
+.activity-item-image2:nth-child(4) { animation-delay: 0.4s; }
+.activity-item-image2:nth-child(5) { animation-delay: 0.5s; }
+.activity-item-image2:nth-child(6) { animation-delay: 0.6s; }
+.activity-item-image2:nth-child(7) { animation-delay: 0.7s; }
+
+/* Loading state for images */
+.activity-image {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sas-office-section {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .activity-item-image2 {
+    break-inside: avoid;
+    border: 1px solid #ddd;
+  }
+  
+  .activity-image {
+    filter: grayscale(100%);
+  }
+}
+
+/* Fallback for broken images */
+.activity-image-container {
+  position: relative;
+}
+
+.activity-image-container::after {
+  content: attr(data-alt);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #1a237e, #3949ab);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.activity-image-container.broken-image::after {
+  opacity: 1;
+}
+
+.activity-image-container.broken-image .activity-image {
+  opacity: 0;
+}
+
+/* Image overlay text */
+.image-overlay-text {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 5px;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.activity-item-image2:hover .image-overlay-text {
+  opacity: 1;
+}
+
+/* Vision Mission Section with DTC Logo */
+.vision-mission-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+}
+
+/* Header with DTC Logo */
+.vm-header {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  padding-top: 20px;
+}
+
+.vm-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.dtc-logo-circle {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #3498db, #2c3e50);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dtc-logo-text {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* If you have an actual logo image */
+.dtc-logo-circle img {
+  width: 100%; /* Make image fill container */
+  height: 100%; /* Make image fill container */
+  object-fit: contain; /* Keep aspect ratio, show entire image */
+
+  border-radius: 50%; /* Optional: keep circular if logo works with it */
+}
+
+.dtc-logo-circle {
+  width: 150px; /* Container size */
+  height: 150px;
+  background: linear-gradient(135deg, #1a237e, #283593);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  margin: 0 auto 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.vm-college-name {
+  font-size: 2.2rem;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.vm-year {
+  display: inline-block;
+  font-size: 1.5rem;
+  color: #3498db;
+  font-weight: 700;
+  background: #f8f9fa;
+  padding: 5px 20px;
+  border-radius: 25px;
+  border: 2px solid #e9ecef;
+}
+
+/* Vision/Mission/Goals Sections */
+.vm-section {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vm-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.vision-box {
+  border-left-color: #3498db;
+}
+
+.mission-box {
+  border-left-color: #2ecc71;
+}
+
+.goals-box {
+  border-left-color: #e74c3c;
+}
+
+/* Title Styling */
+.vm-title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.vm-title {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin: 0 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.vm-title-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #ddd, transparent);
+}
+
+/* Content Styling */
+.vm-content {
+  text-align: center;
+}
+
+.vm-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+  text-align: justify;
+  padding: 0 10px;
+}
+
+/* Goals List */
+.vm-goals-list {
+  text-align: left;
+  padding-left: 20px;
+  margin-top: 20px;
+}
+
+.vm-goal-item {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 12px;
+  padding-left: 10px;
+  position: relative;
+}
+
+.vm-goal-item::before {
+  content: "•";
+  color: #e74c3c;
+  font-size: 1.5rem;
+  position: absolute;
+  left: -15px;
+  top: -2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .vision-mission-section {
+    padding: 20px 15px 40px;
+  }
+  
+  .dtc-logo-circle {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .dtc-logo-text {
+    font-size: 2rem;
+  }
+  
+  .vm-college-name {
+    font-size: 1.8rem;
+  }
+  
+  .vm-section {
+    padding: 25px 20px;
+  }
+  
+  .vm-title {
+    font-size: 1.6rem;
+  }
+  
+  .vm-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .vm-college-name {
+    font-size: 1.5rem;
+  }
+  
+  .vm-year {
+    font-size: 1.2rem;
+  }
+  
+  .vm-title {
+    font-size: 1.4rem;
+    margin: 0 10px;
+  }
+  
+  .vm-section {
+    padding: 20px 15px;
+  }
+  
+  .vm-goals-list {
+    padding-left: 15px;
+  }
+}
+
+/* =========================================== */
+/* 4. GAD OFFICE SECTION (Image 4) */
+/* =========================================== */
+.gad-office-section {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gad-header-image4 {
+  background-color: #880e4f;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.gad-header-image4 h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.gad-content-image4 {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Left Column - Program of Activities */
+.program-activities-image4 h2 {
+  color: #880e4f;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #ad1457;
+}
+
+.activities-list-image4 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-item-image4 {
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  border-left: 5px solid #ad1457;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.activity-sub-item-image4 {
+  padding: 10px 15px 10px 30px;
+  background-color: #f8f9fa;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-left: 20px;
+}
+
+/* Right Column - GAD Corner */
+.gad-corner-image4 {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gad-corner-image4 h2 {
+  background-color: #880e4f;
+  color: white;
+  padding: 20px;
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.gad-corner-items {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.corner-item-image4 {
+  padding: 18px;
+  border-radius: 5px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stop-harassment {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 2px solid #c62828;
+}
+
+.bide {
+  background-color: #f3e5f5;
+  color: #6a1b9a;
+  border: 2px solid #6a1b9a;
+}
+
+.banal-bastos {
+  background-color: #e8eaf6;
+  color: #3949ab;
+  border: 2px solid #3949ab;
+}
+
+.gender-equality {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 2px solid #2e7d32;
+}
+
+.we-are-equal {
+  background-color: #fff8e1;
+  color: #ff8f00;
+  border: 2px solid #ff8f00;
+}
+
+/* Footer Styles */
+.app-footer {
+  background-color: #1a237e;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .activities-column,
+  .gad-content-image4 {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .staff-list-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+  
+  .header-subtitle h2 {
+    font-size: 1.5rem;
+  }
+  
+  .logo-section {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .content-section {
+    padding: 20px;
+  }
+  
+  .sas-activities-container,
+  .vision-mission-section,
+  .gad-content-image4 {
+    padding: 25px;
+  }
+  
+  .vision-header-image3 h1,
+  .sas-header-image2 h1,
+  .gad-header-image4 h1 {
+    font-size: 1.5rem;
+  }
+  
+  .vision-text p,
+  .mission-text p,
+  .goals-text p,
+  .goals-list li {
+    font-size: 1.1rem;
+  }
+  
+  .nav-list {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .nav-btn {
+    width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .org-card {
+    min-width: 250px;
+    padding: 20px;
+  }
+  
+  .org-card img {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .vision-header-image3 h1 {
+    font-size: 1.3rem;
+  }
+  
+  .vision-title h2,
+  .mission-title h2,
+  .goals-title h2 {
+    font-size: 1.5rem;
+  }
+  
+  .title-line {
+    width: 50px;
+  }
+}
+
+
+

@@ -1,0 +1,32 @@
+/* ✅ Fullscreen background with overlay for the header */
+.about-header {
+  background-image: linear-gradient(rgba(5, 10, 35, 0.75), rgba(5, 10, 35, 0.75)), url('../../utils/images/about-page-header.jpg');
+  background-size: cover;
+  height: 50vh;  /* Full viewport height */
+  position: fixed; /* Fixes it to viewport */
+  top: 0;          /* Stick to top */
+  left: 0;
+  right: 0;
+
+  z-index: -1;     /* Behind everything */
+}
+
+/* Optional for message bubbles */
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  max-width: 100%;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+}
+
+.message-left {
+  background-color: #e1ffc7;
+  text-align: left;
+}
+
+.message-right {
+  background-color: #f1f0f0;
+  text-align: left;
+}

@@ -1,0 +1,79 @@
+.scroll-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 20px;
+  scrollbar-width: none;
+  padding: 10px 0;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.news-card {
+  flex: 0 0 25%; /* 4 cards desktop */
+  max-width: 25%;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.news-card:hover {
+  transform: translateY(-5px);
+}
+
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 10px;
+  text-align: center;
+}
+
+/* Arrows */
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  padding: 10px 14px;
+  cursor: pointer;
+  z-index: 10;
+}
+.arrow-btn.left {
+  left: -10px;
+}
+.arrow-btn.right {
+  right: -10px;
+}
+.arrow-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 576px) {
+  .news-card {
+    flex: 0 0 33.33%;
+    max-width: 33.33%;
+  }
+}
+@media (max-width:576px) {
+  .news-card {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+@media (max-width: 576px) {
+  .news-card {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}

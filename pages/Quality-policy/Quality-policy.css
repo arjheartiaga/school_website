@@ -1,0 +1,488 @@
+.quality-policy {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding-bottom: 3rem;
+}
+
+.container {
+  max-width: 1400px; /* Increased to accommodate more cards */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header Styles - Made Smaller */
+.policy-header {
+  background: linear-gradient(135deg, #2c5aa0 0%, #1e3a8a 100%);
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.policy-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+
+.header-decoration {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #4CAF50, #FFD700);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* Policy Statement - Unchanged */
+.policy-statement-section {
+  margin-bottom: 4rem;
+}
+
+.policy-statement-section h2 {
+  color: #2c5aa0;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.policy-statement-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: #4CAF50;
+  border-radius: 2px;
+}
+
+.statement-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #2c5aa0;
+  text-align: center;
+  position: relative;
+}
+
+.statement-card::before {
+  content: '"';
+  font-size: 2.5rem;
+  color: #e9ecef;
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  font-family: serif;
+}
+
+.statement-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Commitment Section - Updated for single row */
+.commitment-section {
+  margin-bottom: 4rem;
+}
+
+.commitment-section h2 {
+  color: #2c5aa0;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.commitment-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: #4CAF50;
+  border-radius: 2px;
+}
+
+.commitments-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 cards in one row */
+  gap: 0.8rem; /* Reduced gap for tighter fit */
+}
+
+.commitment-card {
+  background: white;
+  padding: 1rem; /* Reduced padding */
+  border-radius: 8px; /* Smaller border radius */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  border-top: 3px solid #2c5aa0;
+  min-height: 150px; /* Reduced height */
+  justify-content: space-between;
+}
+
+.commitment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.commitment-icon {
+  background: #2c5aa0;
+  color: white;
+  width: 30px; /* Smaller icon */
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem; /* Smaller font */
+  margin-bottom: 0.6rem; /* Reduced margin */
+  flex-shrink: 0;
+}
+
+.commitment-content h4 {
+  color: #2c5aa0;
+  margin: 0 0 0.6rem 0;
+  font-size: 0.85rem; /* Smaller font */
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.commitment-content p {
+  color: #666;
+  margin: 0;
+  line-height: 1.3;
+  font-size: 0.75rem; /* Smaller font */
+}
+
+/* Responsive Design for Commitment Grid */
+@media (max-width: 576px) {
+  .commitments-grid {
+    grid-template-columns: repeat(4, 1fr); /* 4 cards on larger tablets */
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .commitments-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 cards on tablets */
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .policy-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .commitments-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards on mobile landscape */
+    gap: 0.8rem;
+  }
+  
+  .commitment-card {
+    padding: 0.8rem;
+    min-height: 140px;
+  }
+  
+  .commitment-content h4 {
+    font-size: 0.8rem;
+  }
+  
+  .commitment-content p {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-header {
+    padding: 1.5rem 0;
+  }
+  
+  .policy-header h1 {
+    font-size: 1.4rem;
+  }
+  
+  .commitments-grid {
+    grid-template-columns: 1fr; /* 1 card on mobile portrait */
+    gap: 0.8rem;
+  }
+  
+  .commitment-card {
+    min-height: auto;
+    padding: 1rem;
+  }
+  
+  .commitment-content h4 {
+    font-size: 0.9rem;
+  }
+  
+  .commitment-content p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Objectives Section - Single Row Layout */
+.objectives-section {
+  margin-bottom: 4rem;
+}
+
+.objectives-section h2 {
+  color: #2c5aa0;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.objectives-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: #4CAF50;
+  border-radius: 2px;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.objective-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  border-top: 4px solid #4CAF50;
+  min-height: 180px;
+  justify-content: space-between;
+}
+
+.objective-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.objective-icon {
+  background: #4CAF50;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.objective-content h4 {
+  color: #2c5aa0;
+  margin: 0 0 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.objective-content p {
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+}
+
+/* Responsive Design for Single Row Objectives */
+@media (max-width: 576px) {
+  .objectives-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .objectives-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .objective-card {
+    padding: 1.2rem;
+    min-height: 160px;
+  }
+  
+  .objective-content h4 {
+    font-size: 0.95rem;
+  }
+  
+  .objective-content p {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .objectives-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .objective-card {
+    min-height: auto;
+    padding: 1rem;
+  }
+  
+  .objective-content h4 {
+    font-size: 1rem;
+  }
+  
+  .objective-content p {
+    font-size: 0.85rem;
+  }
+}
+
+/* Implementation Framework - Single Row (Smaller) */
+.implementation-section {
+  margin-bottom: 4rem;
+}
+
+.implementation-section h2 {
+  color: #2c5aa0;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.implementation-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: #4CAF50;
+  border-radius: 2px;
+}
+
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+}
+
+.framework-card {
+  background: white;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-top: 3px solid #FF6B35;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.framework-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.framework-card h4 {
+  color: #2c5aa0;
+  margin: 0 0 0.8rem 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.framework-card p {
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.85rem;
+}
+
+/* Responsive Design for Single Row Framework */
+@media (max-width: 576px) {
+  .framework-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .framework-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .framework-card {
+    padding: 1rem;
+    min-height: auto;
+  }
+}
+
+/* Review Section - Smaller */
+.review-section {
+  margin-bottom: 2rem;
+}
+
+.review-card {
+  background: linear-gradient(135deg, #2c5aa0 0%, #1e3a8a 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.review-card h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.3rem;
+  color: #FFD700;
+}
+
+.review-card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.approval-details {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 1.2rem;
+}
+
+.approval-details p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
